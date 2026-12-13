@@ -50,12 +50,11 @@ If you have issues, verify your game files and make sure that no other patch is 
 
 | Argument                                | Description                                                                                               |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `-x EXE` or `--executable EXE`          | The executable to launch, relative to the games folder. Mutually exclusive with `--with-eac`.             |
+| `-x EXE` or `--executable EXE`          | The executable to launch, relative to the games folder.                                                   |
 | `--all`                                 | Enable all options.                                                                                       |
-| `-res` or `--resolution`                | Set a custom resolution. (You are still able to change the resolution via in-game settings)                                                                                 |
+| `-res` or `--resolution`                | Set a custom resolution. (You are still able to change the resolution via in-game settings)               |
 | `-s` or `--skip-intro`                  | Skip intro logos at game start.                                                                           |
 | `-p` or `--permanent`                   | Make the patches permanent.                                                                               |
-| `-e` or `--player-camera`               | Always center camera to player.                                                                           |
 | `-y` or `--fix-camera`                  | Disables the camera reset when trying to lock-on with no target in range.                                 |
 | `-g path/to/game` or `--gamepath path/to/game`| Specify path to game.                                                                               |
 

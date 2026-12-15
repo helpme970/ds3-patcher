@@ -55,6 +55,7 @@ If you have issues, verify your game files and make sure that no other patch is 
 | `-res` or `--resolution`                | Set a custom resolution. (You are still able to change the resolution via in-game settings)               |
 | `-s` or `--skip-intro`                  | Skip intro logos at game start.                                                                           |
 | `-p` or `--permanent`                   | Make the patches permanent.                                                                               |
+| `-z` or `--revert`                      | Revert the permanent patches                                                                              |
 | `-y` or `--fix-camera`                  | Disables the camera reset when trying to lock-on with no target in range.                                 |
 | `-g path/to/game` or `--gamepath path/to/game`| Specify path to game.                                                                               |
 

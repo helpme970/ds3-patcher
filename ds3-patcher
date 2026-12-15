@@ -59,6 +59,7 @@ if __name__ == "__main__":
 
     parser.add_argument("-g", "--gamepath", action='store', type=str, default=".", help="Path to game.")
     parser.add_argument("-p", "--permanent", action='store_true', help="Make the patches permanent.")
+    parser.add_argument("-z", "--revert", action='store_true', help="Revert the permanent patches.")
     parser.add_argument("-x", "--executable", action='store', type=str, default="", help="The executable to launch, relative to the games folder.")
     parser.add_argument("--all", action='store_true', help="Enable all options except rate adjustment and gamplay changes like `--disable-rune-loss`.")
 
@@ -73,6 +74,8 @@ if __name__ == "__main__":
     elif "--" in sys.argv and patches.permanent:
         print(f"\033[91mpermanent patch cannot be combined with temporary patches. Remove -p | --permanent or {sys.argv[sys.argv.index('--'):]}\033[m")
     elif "--" not in sys.argv and patches.permanent:
+        pass
+    elif patches.revert:
         pass
     else:
         exit("\033[91mYou did not specify if the patch is temporary or permanent\033[m")
@@ -95,6 +98,18 @@ if __name__ == "__main__":
 
     if hashlib.sha256(exe_hex.encode("utf-8")).hexdigest() != "bab160012db5a9358bb036a263253b710f9a170559d6bbdcca24f69a1c7aaa0a":
         print("\033[91mWarning: DarkSoulsIII.exe is modified, this can lead to unexpected behavior\033[m")
+
+    if patches.revert:
+        if os.path.exists(f"{game_dir}/DarkSoulsIII.exe.bak"):
+            file = f"{game_dir}/DarkSoulsIII.exe.bak"
+        else:
+            print("\033[91mError: Could not find DarkSoulsIII.exe.bak\033[m")
+            print("\033[91mFailed to revert\033[m")
+            exit(1)
+        copy(file, file.replace(".bak", ""))
+        print("\033[92mSuccessfully reverted patches\033[m")
+        if len(sys.argv) == 2:
+            exit(0)
 
     if patches.fix_camera or patches.all:
         pattern = "80 be 6d 29 00 00 00 74".replace(" ", "")
